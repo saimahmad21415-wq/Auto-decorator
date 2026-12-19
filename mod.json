@@ -1,0 +1,134 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "retroland.auto-decorator",
+	"name": "Auto Decorator",
+	"version": "v1.0.0",
+	"developer": "Retroland LLC",
+	"description": "Auto-decorates the level you are editing using decoration harvested from your other levels.",
+	"tags": ["editor", "utility"],
+	"settings": {
+		"source-levels": {
+			"type": "string",
+			"name": "Source Levels",
+			"description": "Comma-separated level names or IDs to harvest decoration from. Leave empty to use ALL of your created and saved levels (except the one you are editing).",
+			"default": ""
+		},
+		"mode": {
+			"type": "string",
+			"name": "Placement Mode",
+			"description": "<cy>Surface</c>: decoration sits on top of blocks and the ground. <cy>Scatter</c>: background decoration placed near the gameplay. <cy>Both</c>: does both.",
+			"default": "Both",
+			"one-of": ["Surface", "Scatter", "Both"]
+		},
+		"density": {
+			"type": "float",
+			"name": "Density",
+			"description": "How much decoration to add. 0 = nothing, 1 = as much as fits.",
+			"default": 0.5,
+			"min": 0.05,
+			"max": 1.0,
+			"control": {
+				"slider": true
+			}
+		},
+		"seed": {
+			"type": "int",
+			"name": "Seed",
+			"description": "Same seed + same level + same sources = same result. 0 = random every time.",
+			"default": 0,
+			"min": 0,
+			"max": 999999999,
+			"control": {
+				"input": true,
+				"arrows": false
+			}
+		},
+		"max-objects": {
+			"type": "int",
+			"name": "Max Objects Added",
+			"description": "Hard cap on how many objects one run may add. Lower this on slow machines.",
+			"default": 2000,
+			"min": 50,
+			"max": 20000,
+			"control": {
+				"input": true,
+				"arrows": false
+			}
+		},
+		"clearance": {
+			"type": "int",
+			"name": "Hazard Clearance (units)",
+			"description": "Free space kept around spikes, portals, pads and orbs so the level stays readable. 30 units = 1 block.",
+			"default": 15,
+			"min": 0,
+			"max": 120,
+			"control": {
+				"input": true,
+				"arrows": false
+			}
+		},
+		"ground-y": {
+			"type": "int",
+			"name": "Ground Height",
+			"description": "Y position of the ground surface (90 in a normal level). Set to -1 to not decorate the ground.",
+			"default": 90,
+			"min": -1,
+			"max": 3000,
+			"control": {
+				"input": true,
+				"arrows": false
+			}
+		},
+		"mirror": {
+			"type": "bool",
+			"name": "Random Mirroring",
+			"description": "Randomly mirror clusters horizontally for more variety.",
+			"default": true
+		},
+		"recolor": {
+			"type": "bool",
+			"name": "Recolor To My Channels",
+			"description": "Harvested decoration uses colour channels from its source level, which usually don't exist in yours. Enable this to remap everything to the channels below.",
+			"default": true
+		},
+		"main-channel": {
+			"type": "int",
+			"name": "Main Colour Channel",
+			"description": "1004 = Object, 1011 = White, 1010 = Black, or any custom channel (1-999).",
+			"default": 1004,
+			"min": 1,
+			"max": 9999,
+			"control": {
+				"input": true,
+				"arrows": false
+			}
+		},
+		"detail-channel": {
+			"type": "int",
+			"name": "Detail Colour Channel",
+			"default": 1004,
+			"min": 1,
+			"max": 9999,
+			"control": {
+				"input": true,
+				"arrows": false
+			}
+		},
+		"z-layer": {
+			"type": "string",
+			"name": "Z Layer",
+			"description": "Keep each object's original layer, or force everything onto one layer.",
+			"default": "Keep Original",
+			"one-of": ["Keep Original", "B4", "B3", "B2", "B1", "T1"]
+		},
+		"high-detail": {
+			"type": "bool",
+			"name": "Mark As High Detail",
+			"description": "Flags added objects as High Detail so low-detail mode (and slower laptops) can skip them.",
+			"default": true
+		}
+	}
+}
